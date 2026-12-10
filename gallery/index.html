@@ -38,6 +38,13 @@
   .said { min-height: 1.45em; margin: 0; padding: 0 16px; color: var(--mute); font-size: 13px; text-align: center; }
   .acts { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 16px 14px; border-top: 1.5px solid var(--line); margin-top: 10px; }
   .acts .pill { height: 30px; font-size: 12.5px; }
+  .sfx-bar { margin-top: 16px; border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 18px 20px; background: #fff; }
+  .sfx-bar[hidden] { display: none; }
+  .sfx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+  .sfx-chip { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px 6px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; transition: border-color .12s, transform .12s; }
+  .sfx-chip:hover { border-color: var(--text); transform: translateY(-2px); }
+  .sfx-chip canvas { max-width: 96px; height: 44px; object-fit: contain; pointer-events: none; }
+  .sfx-chip span { font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--mute); }
   .note { margin: 44px 0 0; color: var(--mute); font-size: 13px; }
   .note code { padding: 1px 5px; border-radius: 5px; background: var(--chip); font-size: 12.5px; }
   .toastwrap { position: relative; display: grid; justify-items: center; gap: 22px; }
@@ -59,6 +66,7 @@
         <button class="pill active" type="button" data-filter="all" role="tab" aria-selected="true">All (31)</button>
         <button class="pill" type="button" data-filter="v2" role="tab" aria-selected="false">New in v2 (19)</button>
         <button class="pill" type="button" data-filter="v1" role="tab" aria-selected="false">Classic (12)</button>
+        <button class="pill" type="button" data-filter="sfx" role="tab" aria-selected="false">Katakana SFX (38)</button>
       </div>
     </div>
   </header>
@@ -74,6 +82,14 @@
     <span>The original 12 drop-in controls</span>
   </div>
   <section class="grid" id="grid-v1" data-sec="v1"></section>
+
+  <div class="sec-head" data-sec="sfx">
+    <h2>Brushed &amp; Potrace-Traced Katakana SFX</h2>
+    <span>38 vector manga sound-effect words — tap any word to pop it live</span>
+  </div>
+  <section class="sfx-bar" data-sec="sfx">
+    <div class="sfx-grid" id="sfxGrid"></div>
+  </section>
 
   <p class="note">Effects are drawn on one canvas over the page and switch off for <code>prefers-reduced-motion</code>. Every colour is a <code>--sk-*</code> variable you can override.</p>
 </div>
@@ -261,7 +277,71 @@ function mountItems(list, container, isNew) {
 mountItems(V2_ITEMS, document.getElementById('grid-v2'), true);
 mountItems(V1_ITEMS, document.getElementById('grid-v1'), false);
 
-// Filter tabs (All / New in v2 / Classic)
+// Render interactive 38-word Katakana SFX specimen bar (tap any word to pop it live!)
+(() => {
+  const fx = window.SakugaFX;
+  if (!fx) return;
+  const ALL_WORDS = [
+    ['dogon',    'ドゴォン!!', 'solid'],
+    ['bashi',    'バシッ!',    'solid'],
+    ['supa',     'スパッ!',    'dotted'],
+    ['bachi',    'バチッ!',    'solid'],
+    ['shubaba',  'シュババ',   'solid'],
+    ['kira',     'キラッ!',    'hollow'],
+    ['shupa',    'シュパッ!',  'solid'],
+    ['patapata', 'パタパタ',   'hollow'],
+    ['pachin',   'パチン!',    'solid'],
+    ['basha',    'バシャッ!',  'solid'],
+    ['hyun',     'ヒュン!',    'solid'],
+    ['kacha',    'カチャッ!',  'solid'],
+    ['kasha',    'カシャッ!',  'solid'],
+    ['basa',     'バサッ!',    'solid'],
+    ['shun',     'シュンッ!',  'solid'],
+    ['kyu',      'キュッ!',    'solid'],
+    ['katakata', 'カタカタ',   'solid'],
+    ['doon',     'ドーン!!',   'solid'],
+    ['ka',       'カッ!',      'solid'],
+    ['zudon',    'ズドン!',    'solid'],
+    ['gigigi',   'ギギギ...',  'solid'],
+    ['zubaan',   'ズバァン!!', 'solid'],
+    ['shakin',   'シャキン!',  'solid'],
+    ['kiraan',   'キラァン!!', 'solid'],
+    ['hyururu',  'ヒュルル!',  'solid'],
+    ['bon',      'ボンッ!!',   'solid'],
+    ['shururu',  'シュルル!',  'solid'],
+    ['fuwa',     'フワッ',     'solid'],
+    ['gachan',   'ガチャン!!', 'solid'],
+    ['byun',     'ビュン!',    'solid'],
+    ['buon',     'ブォン!!',   'solid'],
+    ['dododo',   'ドドド!!',   'solid'],
+    ['don',      'ドン!',      'solid'],
+    ['gogo',     'ゴゴゴゴ',   'solid'],
+    ['kachi',    'カチッ',     'hollow'],
+    ['pon',      'ポン',       'hollow'],
+    ['shu',      'シュッ',     'solid'],
+    ['zuza',     'ズザッ',     'dotted'],
+  ];
+  const grid = document.getElementById('sfxGrid');
+  for (const [id, jp, style] of ALL_WORDS) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sfx-chip';
+    const opts = style === 'hollow' ? fx.hollow() : style === 'dotted' ? fx.dotted() : {};
+    const c = fx.paint(id, opts);
+    if (c) btn.append(c);
+    const lbl = document.createElement('span');
+    lbl.textContent = `${id} · ${jp}`;
+    btn.append(lbl);
+    btn.addEventListener('click', () => {
+      const pt = fx.at(btn, 0.5, 0.2);
+      fx.sfx(id, pt.x, pt.y - 26, { size: 118, ...opts });
+      fx.ticks(pt.x + 42, pt.y - 24, { dir: -0.6, n: 3, r: 4, len: 12 });
+    });
+    grid.append(btn);
+  }
+})();
+
+// Filter tabs (All / New in v2 / Classic / Katakana SFX)
 const filterBtns = [...document.querySelectorAll('[data-filter]')];
 filterBtns.forEach((btn) => {
   btn.addEventListener('click', () => {
