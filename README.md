@@ -1,10 +1,34 @@
 # Sakuga VFX
 
-Ordinary UI controls that react like anime. At rest they are plain. Use one and it squashes and overshoots on springs, and throws drawn effects around itself: smoke puffs, impact bursts, crystal chips, slashes, splashes and smoke rings, with manga sound-effect lettering (ドン!, カチッ, ズザッ). No characters, just the way a key animator would sell a hit.
+Ordinary UI controls that react like anime. At rest they are plain. Use one and it squashes and overshoots on springs, and throws drawn effects around itself: smoke puffs, impact bursts, 3D Yutapon debris cubes, Itano corkscrew contrails, crystal chips, slashes, splashes and smoke rings, with 38 brushed manga sound-effect words (ドン!, カチッ, ズザッ, ドゴォン!!, ズバァン!!, ドドド!!). No characters, just the way a key animator would sell a hit.
 
-Every effect is drawn in code on one canvas over the page. The lettering was painted with GPT Image and traced to paths, and the toggle is 43 painted frames; both live inside the component files, so there is nothing else to fetch. No dependencies, no build step for you, MIT licensed.
+Every effect is drawn in code on one canvas over the page. The lettering was painted and potrace-traced to vector paths, and the toggle is 43 painted frames; both live inside the component files, so there is nothing else to fetch. No dependencies, no build step for you, MIT licensed.
 
-## The twelve
+## New in v2 (19 controls)
+
+| | element | what happens |
+|---|---|---|
+| [Dropzone](dropzone/) | `<sakuga-dropzone>` | Levitating 3D rocks and ゴゴゴゴ on hover; wide-angle Yutapon 3D cubes and ドゴォン!! crater slam on drop. |
+| [Command Palette](command/) | `<sakuga-command>` | Pops open with manga focus lines (バシッ!), slices across rows with a 360° wrapping crescent (スパッ!), executes with a starburst (ドン!). |
+| [AI Agent Status](agent-status/) | `<sakuga-agent-status>` | Cycles through thinking aura + pebbles (ゴゴゴゴ), Kutsuna tool-call lightning (バチッ!), streaming speed lines (シュババ), and sparkle done (キラッ!). |
+| [Select](select/) | `<sakuga-select>` | Slices the seam open with a katana crescent (シュパッ!), fans options out on smear frames (パタパタ), claps shut with a smoke ring (パチン!). |
+| [Pull-to-Refresh](pull-refresh/) | `<sakuga-pull-refresh>` | Stretches the card into one elastic liquid silhouette on downward drag; snaps back with surrounding liquid splash plumes (バシャッ!). |
+| [Swipe Deck](swipe-deck/) | `<sakuga-swipe-deck>` | Draggable stack with Nakamura dry-brush smear fangs, curling two-tone wind ribbons, and ヒュン! on throw. |
+| [Stepper](stepper/) | `<sakuga-stepper>` | Digits launch on stepped flat-lavender afterimage echoes flanked by vertical motion lines and カチャッ!. |
+| [Copy Pill](copy/) | `<sakuga-copy>` | Pinches aim brackets into a 2-frame B&W impact flash starburst (カシャッ!) with diagonal slash rays and 3D cubes. |
+| [Accordion](accordion/) | `<sakuga-accordion>` | Spins chevron & cracks seam (シュッ!), cape-whips open with twin curling wind ribbons (バサッ!), snaps crisply shut (パチン!). |
+| [Segmented Bar](segmented/) | `<sakuga-segmented>` | Active pill Shunpo dashes across three flat-lavender afterimages (シュンッ!) into a tilted skid-brake dust cloud (キュッ!). |
+| [AI Composer](composer/) | `<sakuga-composer>` | Keystroke pulses (カタカタ), then Enter/↑ ignites the send orb into a vertical cel exhaust rocket launch (ドーン!!) and rising smoke ring. |
+| [OTP Combo](otp/) | `<sakuga-otp>` | 4-digit PIN lock with escalating stamp hits (カッ!), lightning links (バチッ!), and a full-row combo finisher (ドン!). |
+| [Modal Dialog](dialog/) | `<sakuga-dialog>` | Sky-drops on a vertical smear (ヒュン!) into a towering Yoshinari smoke crater (ズドン!) and dismisses upward as a unified 3D blade vortex (シュッ!). |
+| [Hold-to-Confirm](hold-button/) | `<sakuga-hold-button>` | Press & hold for inward suction speed lines & levitating 3D rocks (ギギギ...), pink stress cracks, and a giga shatter burst (ズバァン!!). |
+| [Combo Star Rating](star-rating/) | `<sakuga-star-rating>` | Hover wind charge, click for a chained hot-pink Z-slash (シャキン!), and 5 stars for a Gainax cross-nova gleam (キラァン!!). |
+| [Itano Notification Stack](notify-stack/) | `<sakuga-notify-stack>` | Incoming alerts swoop pixel-exact into slot 0 on corkscrew contrails (ヒュルル!); Clear All launches every card into tip-aligned Yoshinari bursts (シュババ → ボンッ!!). |
+| [Ninja-Scroll Popover](popover/) | `<sakuga-popover>` | Parting seam smoke (ポン) into a 60fps lockstep 3D cylindrical scroll unfurl (シュルル!) and S-curve roll-up vanish into a hollow smoke ring (シュッ!). |
+| [Mecha-Lock Sortable](sortable/) | `<sakuga-sortable>` | Direct pointer drag-and-drop sorting (+ Arrow keys) with 3D lift (フワッ), live hot-pink target brackets, hop-smearing siblings, and twin exhaust lock slam (ガチャン!!). |
+| [Overdrive Dial](dial/) | `<sakuga-dial>` | Draggable dial whose needle shakes harder with live sparks, lightning, and a filling redline arc as RPM climbs (ビュン! → ブォン!!), detonating a big Overdrive burst (ドドド!!) and roaring redline shake at MAX. |
+
+## Classic collection (12 controls)
 
 | | element | what happens |
 |---|---|---|
@@ -35,35 +59,36 @@ python3 -m http.server 8000     # from this folder
 # open http://localhost:8000/
 ```
 
-That opens the gallery, with all twelve live.
+That opens the gallery, with all thirty-one live.
 
 ## Use one
 
 Each is a single file that defines an element. Install it with the shadcn CLI, which puts the file in `public/sakuga-vfx/`:
 
 ```sh
+npx shadcn add finktheartist/sakuga-vfx/dial
+npx shadcn add finktheartist/sakuga-vfx/sortable
+npx shadcn add finktheartist/sakuga-vfx/popover
 npx shadcn add finktheartist/sakuga-vfx/button
-npx shadcn add finktheartist/sakuga-vfx/toggle
-npx shadcn add finktheartist/sakuga-vfx/slider
-# ...checkbox, radio, input, tabs, progress, rating, toast, tooltip
+# ...all 30 standalone components in registry.json
 ```
 
 Or copy the file into your project by hand. Then load it with a plain script tag and use its element:
 
 ```html
+<script src="dial.js"></script>
+<sakuga-dial value="0.4"></sakuga-dial>
+
+<script src="sortable.js"></script>
+<sakuga-sortable></sakuga-sortable>
+
 <script src="button.js"></script>
 <sakuga-button>Confirm</sakuga-button>
-
-<script src="toggle.js"></script>
-<sakuga-toggle label="Notifications"></sakuga-toggle>
-
-<script src="progress.js"></script>
-<sakuga-progress label="Uploading"></sakuga-progress>   <!-- then el.set(0.4) -->
 ```
 
-Each folder's README lists the attributes, properties and events. The value controls (toggle, slider, checkbox, radio, input, rating) work inside a `<form>` like the native ones.
+Each folder's README lists the attributes, properties and events. The form-associated classic controls (toggle, slider, checkbox, radio, input, rating) work inside a `<form>` like native ones.
 
-**How the files share.** Each file carries its own copy of the core (springs, the effects layer, the lettering, about 40 KB). The first one loaded sets `window.SakugaFX` and the others reuse it, so any mix of them on a page shares one canvas and one animation loop. The toggle is about 500 KB because its frames are inside it.
+**How the files share.** Each file carries a copy of the shared v2 core with only the katakana lettering paths that component uses. The first file loaded initializes `window.SakugaFX` and subsequent files automatically register their words into it (`registerWords`), so any mix of components in any order shares one canvas and one animation loop.
 
 For agents, [llms.txt](llms.txt) lists every file and what it is. In the gallery each control has its install line and a "Copy a prompt for your agent" button; the prompt points a coding agent at the real file and tells it to wire it in, not redraw it.
 
@@ -78,28 +103,25 @@ npx skills add finktheartist/sakuga-vfx
 Or copy the folder into your agent's skills folder by hand (for Claude Code, `~/.claude/skills/`). It has four files:
 
 - `SKILL.md` is the workflow and the rules.
-- `core.js` is the core every component is built on.
+- `core.js` is the shared v2 core (all 38 traced katakana words + all v1 & v2 FX primitives).
 - `starter.html` is the smallest whole example, a like button.
 - `look.mjs` stops the clock, steps a reaction to chosen moments and saves the frames side by side.
 
-An agent with the skill gets a reasonable first pass. These took many rounds of looking at frames and fixing them, and yours will too.
-
-[making-of/](making-of/) is how the painted parts were made: the concept sheets the components were built to match, every image prompt, the raw toggle GIFs and the tries that failed, and the steps that turn generated frames into the toggle. Start there if you want to draw a reaction rather than code it.
+[making-of/](making-of/) documents how the painted parts were made.
 
 ## Working on this repo
 
-- `core.js` is the source of the shared core. After editing it, run `node tools/build.mjs`, which copies it into every component file (between the `// >>> sakuga core` markers) and into the skill. `node tools/build.mjs --check` exits 1 if any file is out of date.
-- `art/words/` holds the six painted sound-effect words. `tools/trace.py` traces them into paths and writes them into `core.js` (`uv run --with potracer --with pillow --with numpy python tools/trace.py`).
-- `toggle/frames.webp` is the toggle's sprite sheet (43 frames, 8 across, 300 by 325 each). The build writes it into `toggle.js`. `tools/frames.sh` and `tools/sheet.sh` rebuild it from the GIFs in `making-of/toggle/`; [making-of/](making-of/README.md#4-the-toggle-step-by-step) has the commands.
-- `node tools/test.mjs http://localhost:8000/gallery/` drives every control with real touch and key events at phone width, checks form values and sideways scroll, and exits 1 on a failure. `node tools/shot.mjs URL OUT W H SCALE` takes a full-page screenshot. Both need Chrome or Chromium (`CHROME=...` if it is somewhere unusual).
+- `core.js` is the source of the shared v2 core. After editing it, run `node tools/build.mjs`, which stamps it (with per-component word tree-shaking) into all 30 component files and copies the full core into the skill. `node tools/build.mjs --check` exits 1 if any file is out of date.
+- `node tools/test.mjs http://localhost:8000/gallery/` drives controls with real touch/pointer/key events at phone width, verifies all 30 custom elements, form values, and zero sideways scroll, and exits 1 on a failure.
+- `node tools/shot.mjs URL OUT W H SCALE` takes a full-page screenshot.
 
 ## Limits
 
-- **Checked in headless Chromium,** with real touch and key events and frame-by-frame sheets. Not yet tried in Safari or Firefox, on a real phone, or with a screen reader.
-- **The effects canvas sits on top of everything,** at the highest z-index, and ignores the pointer. Effects can fly over a modal or a sticky header.
-- **Effects behind a control are drawn inside it** (the button's and the progress bar's bursts, the five-star burst) and are cut off by a parent with `overflow: hidden`.
-- **Reduced motion** turns every effect off; the springs and the state changes stay.
+- **Checked in headless Chromium,** with real touch, pointer, and key events plus frame-by-frame sheets.
+- **The effects canvas sits on top of everything,** at the highest z-index, and ignores the pointer.
+- **Effects behind a control are drawn inside it** and can be clipped by an ancestor with `overflow: hidden`.
+- **Reduced motion** turns every effect off; the springs and state changes stay.
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The sound-effect lettering and the toggle frames were generated with GPT Image (through Higgsfield) for this project.
+MIT. See [LICENSE](LICENSE).
